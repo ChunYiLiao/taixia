@@ -452,7 +452,7 @@ using namespace esphome::climate;
           this->traits_.add_supported_preset(CLIMATE_PRESET_ACTIVITY);
 
         if (this->preset_modes_ & 1 << CLIMATE_PRESET_AIR_DETECT)
-          this->traits_.set_supported_custom_presets({Constants::AIR_DETECT});
+          this->set_supported_custom_presets({Constants::AIR_DETECT});
         if (this->preset_modes_ & 1 << CLIMATE_PRESET_ANTI_MILDEW)
           this->traits_.set_supported_custom_presets({Constants::ANTI_MILDEW});
         if (this->preset_modes_ & 1 << CLIMATE_PRESET_SELF_CLEAN)
