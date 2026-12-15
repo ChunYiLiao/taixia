@@ -454,11 +454,11 @@ using namespace esphome::climate;
         if (this->preset_modes_ & 1 << CLIMATE_PRESET_AIR_DETECT)
           this->set_supported_custom_presets({Constants::AIR_DETECT});
         if (this->preset_modes_ & 1 << CLIMATE_PRESET_ANTI_MILDEW)
-          this->traits_.set_supported_custom_presets({Constants::ANTI_MILDEW});
+          this->set_supported_custom_presets({Constants::ANTI_MILDEW});
         if (this->preset_modes_ & 1 << CLIMATE_PRESET_SELF_CLEAN)
-          this->traits_.set_supported_custom_presets({Constants::SELF_CLEAN});
+          this->set_supported_custom_presets({Constants::SELF_CLEAN});
         if (this->preset_modes_ & 1 << CLIMATE_PRESET_BODY_MOTION)
-          this->traits_.set_supported_custom_presets({Constants::BODY_MOTION});
+          this->set_supported_custom_presets({Constants::BODY_MOTION});
       }
 
       this->traits_.set_visual_min_temperature(this->min_temp_);
