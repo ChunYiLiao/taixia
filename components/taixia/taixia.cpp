@@ -6,11 +6,11 @@ namespace esphome {
 namespace taixia {
 
 static std::string byte_to_hex(uint8_t value) {
-  static constexpr char HEX[] = "0123456789ABCDEF";
+  static constexpr char hex_digits[] = "0123456789ABCDEF";
 
   char result[3] = {
-    HEX[value >> 4],
-    HEX[value & 0x0F],
+    hex_digits[value >> 4],
+    hex_digits[value & 0x0F],
     '\0'
   };
 
@@ -207,7 +207,7 @@ static const uint32_t RX_STALE_MS = 250;
       std::string brand;
       for (i = 8; i < this->buffer_[0]; i++) {
         if (this->buffer_[i] != 0x0) {
-          brand = brand + str_sprintf("%c", this->buffer_[i]);
+          brand.push_back(static_cast<char>(this->buffer_[i]));
         } else {
           break;
         }
